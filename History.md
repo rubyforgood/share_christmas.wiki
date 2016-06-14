@@ -1,0 +1,3 @@
+This application was spearheaded by Kim Shaw and Adrienne Clark of the Volunteer Center of Durham.  The Share Your Christmas program has been run by the center for years, but is largely a manual process.
+
+Richard Low, president of Topsail Technologies (http://topsailtech.com) was a volunteer for a local church, and decided to build a system to make the matching process easier for them.  Built in Ruby on Rails, Richard had begun to build in extensions for other groups to share in the matching process.  This application had come to the attention of Kim and Adrienne, who approached Ruby for Good about finishing an extended system.   Richard was gracious enough to share his application, which we used as a starting point for the new application.  
