@@ -28,15 +28,100 @@ This is the URL sent in the Organization Welcome email.  The _org_ is either an 
 
 The defaults here and all other pages (which determine the logo, etc.) are the latest campaign.  So Share Your Christmas 2015 will be visible here through the 2015 holiday season until the next campaign arrives.  The "See Campaign" drop down box will set the campaign in a session variable, so they can look at a previous campaign.
 
+Visible:  Stats with latest campaign statistics: # recipients, # unmatched recipients, % matched (pie chart would be sweet - no pun intended!) 
+
 Links:
+
 * _Join a Campaign_ (with combo box of current and future campaigns)- Sends email to Volunteer Center to request  participation in a campaign and comes back to Dashboard.
 * _Switch Campaign_ (with combo box of campaigns they are/were participating in) - Switches current campaign and comes back to Dashboard. 
 * _Import Member Email List_ 
+* _Member List_
 * _Send Emails_ 
 * _Unmatched Recipient Report_ 
 * _Unmatched Recipient Tags_ 
+* _Match Report_
 * _Match Donor and Recipient_
 * _Ummatch Donor and Recipient_
 * _Add or Remove Administrators_
 
- 
+### Import Member Email List  
+
+_Route_: GET /organizations/_org_/import\_emails\_form
+
+Form with:
+
+* one text box to copy-and-paste a big stream of names and emails. 
+* an upload box to do the same thing with a file
+
+In later versions we might make this really fancy with import templates and so on, but for this version, we'll just allow CSV.  Then we'll go to the next screen:
+
+### Import Member Email List, Pick Columns
+
+_Route_: POST /organizations/_org_/import\_emails\_form\_page2
+
+> I don't know, offhand, a slick way to save file contents between pages - maybe Paperclip in a table, S3, a temporary file, I dunno.  A session variable probably won't work.  
+
+Show the first ten rows of the imported file, all columns.  (Just use an HTML table, don't worry about col lengths, etc.  If they tried to import 4096 columns, they'll get instant negative feedback!)  The form will ask:
+
+* Which column is the name?
+* Which column is the email address?
+
+For extra credit (!) you can guess the email address column by watching for @ signs in the input, but let the user override.  
+
+Form should POST to /organizations/_org_/import\_emails to do the actual import, which will merge records into User and Membership, then redirect back to the dashboard.  
+
+### Member List  
+
+_Route_: GET /memberships/index?organization\_id=_org_
+
+Just a table of current members, sorted by email address (or via some JavaScript plugin, make it sortable, etc.)  Buttons for edit/delete for each row like ActiveAdmin.  Button for add.  Pretty much everything should be standard RESTful stuff:
+
+* Edit goes to GET /memberships/_membership_id_/edit
+* Delete goes to DELETE /memberships/_membership_id_ then redirects here
+* Add goes to GET /memberships/new?organization\_id=_org_
+
+### Edit Member
+
+_Route_: GET /memberships/_membership\_id_/edit
+
+Form with name and email.  PUT to /memberships/_membership_id and redirects back to list.
+
+### New Member
+
+_Route_: GET /memberships/new?organization\_id=_org_
+
+Same form as Edit.  POST to /memberships and redirects back to list.
+
+### Send Emails
+
+_Route_: GET /organization\_campaign/_orgCampId_/send_email_form
+
+A form with a rich text box (TinyMCE, since that's in our Gems), and a warning message about sending this email to 500 (or how many people are in the member list) members.  POST's to /organization_campaign/_orgCampId_/send_email which sends the actual email from the organization admin's email address.  The URL in the email will look like /organization_campaign/_orgCampId_ which we have built already in our RFG app.
+
+### Unmatched Recipient Report
+
+_Route_: GET /organization\_campaigns/_orgCampId_/unmatched
+
+A big old HTML table with unmatched recipients, plus a link to go back to the dashboard (along with CSS magic to make all the headers and footers invisible).
+
+### Unmatched Recipient Tags
+
+_Route_: GET /organization\_campaigns/_orgCampId_/unmatched_tags
+
+Same as Unmatched Recipient report, but with a 2 column by 3 row per page (roughly) taggy format of some sort.  
+
+### Match Report
+
+_Route_: GET /organization\_campaigns/_orgCampId_/matched
+
+Same as Unmatched Report, but contains matched recipients as well with their match listed alongside or underneath.  
+
+### Match Donor and Recipient
+
+_Route_: GET /recipients/index?organization\_
+
+
+
+
+
+
