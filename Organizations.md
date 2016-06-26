@@ -1,4 +1,4 @@
-Organizations are the mediator between the Volunteer Center and their members.  By administering a small, manageable part of the donor list, and knowing their member base well, an organization can more effectively match givers with receivers.  An organization can be a company, a non-profit, a church, a civic organization, ... or any group that vouch for an individual member's authenticity.
+Organizations are the mediator between the Volunteer Center and their members.  By administering a small, manageable part of the receiver list, and knowing their member base well, an organization can more effectively match givers with receivers.  An organization can be a company, a non-profit, a church, a civic organization, ... or any group that vouch for an individual member's authenticity.
 
 The typical organization story goes like this:
 
@@ -9,7 +9,7 @@ The typical organization story goes like this:
 * The Organization can choose to handle the campaign by email/web, or manually, or both.  For an email/web campaign:
   * The Organization uploads a current member list of names and email addresses.  This is merged with any members lists they uploaded for previous campaigns.  (Duplicates, based on email address, may have their name updated, but are not duplicated).
   * They can manually add and remove members
-  * They send an group email to all members, containing a link to the campaign site.  (See [[Donors]] for what happens next)
+  * They send an group email to all members, containing a link to the campaign site.  (See [[Givers]] for what happens next)
   * They can send reminder emails to all members who have not been matched at any time during the campaign
 * Instead of, or in addition to email/web campaign, they can do a manual campaign
   * The organization prints out a list of current unmatched recipients.  There are two formats: the list format and the tag format for Christmas Tree tags.
@@ -40,8 +40,7 @@ Links:
 * _Unmatched Recipient Report_ 
 * _Unmatched Recipient Tags_ 
 * _Match Report_
-* _Match Donor and Recipient_
-* _Ummatch Donor and Recipient_
+* _Manually Match or Unmatch_
 * _Add or Remove Administrators_
 
 ### Import Member Email List  
@@ -116,9 +115,29 @@ _Route_: GET /organization\_campaigns/_orgCampId_/matched
 
 Same as Unmatched Report, but contains matched recipients as well with their match listed alongside or underneath.  
 
-### Match Donor and Recipient
+### Manually Match or Unmatch
 
-_Route_: GET /recipients/index?organization\_
+_Route_: GET /organization\_campaigns/_orgCampId_/match_form
+
+Like the Match Report, this lists all recipients matched or unmatched.  Matched recipients will have a giver name next to them and an Unmatch button/link, which goes to DELETE /match/_matchId_.  Unmatched recipients will have a Match button next to them, which goes to GET /match/new?organization_campaign=_orgCampId_
+
+### New Match Form
+
+_Route_: GET /matches/new?organization_campaign=_orgCampId_
+
+An org admin can either pick an existing member from the drop down list, or use the equivalent of a New Member form (use the same partial as in the New Member form).  This will route to POST /matches, and save both the new member (if used), and the match.
+
+### Add or Remove Administrators
+
+_Route_: GET /organizations/_orgId_?admins
+
+List all admins of current org.  Admins will have a Remove button/link next to them, which will DELETE /memberships/_memberId_, that removes their membership record and removes the role OrgAdmin from their user record.  An Add button will go to GET /organizations/_orgId_/new_admin
+
+### Add New Administrator
+
+_Route_: GET /organizations/_orgId_/new_admin
+
+Similar to Add Match, the org admin can either pick an existing member to promote to admin, or use the equivalent of a New Member form (use the same partial as in the New Member form).  This will POST to /memberships?organization\_id=_orgId_?role=orgAdmin and add the new member+membership record (if new) or simply add the OrgAdmin role to the existing record.  
 
 
 
